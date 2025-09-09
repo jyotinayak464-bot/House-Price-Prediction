@@ -1,0 +1,60 @@
+🏠 House Price Prediction Project - Explanation & Accuracy
+
+📌 Step 1: Import Libraries
+
+-   pandas → for dataset handling.
+-   numpy → numerical computations.
+-   matplotlib → for graphs.
+-   sklearn & xgboost → machine learning models & metrics.
+
+📌 Step 2: Load Dataset
+
+-   train.csv → contains both features + target (SalePrice).
+-   test.csv → contains only features (you predict SalePrice).
+
+📌 Step 3: Split Features & Target
+
+-   y = SalePrice (target variable).
+-   X = all other columns except SalePrice and Id.
+
+📌 Step 4: Handle Missing Values
+
+-   Categorical columns → fill with mode (most frequent value).
+-   Numeric columns → fill with median.
+
+📌 Step 5: One-Hot Encoding
+
+-   Converts categorical features into dummy variables (0/1).
+-   Ensures train & test have the same columns.
+
+📌 Step 6: Train/Test Split
+
+-   80% training, 20% validation.
+
+📌 Step 7: Train Models
+
+Random Forest
+
+-   Trained with 300 trees, depth = 20. ### XGBoost
+-   Trained with 1000 trees, learning rate = 0.05, depth = 6.
+
+📌 Step 8: Evaluate Models
+
+-   R² Score → measures accuracy (higher is better).
+-   MAE → mean absolute error (lower is better).
+
+📌 Accuracy Results:
+
+-   Random Forest → R²: ~89% | MAE ≈ 20,000
+-   XGBoost → R²: ~92% | MAE ≈ 16,000 👉 XGBoost performed better.
+
+📌 Step 9: Visualization
+
+1.  Bar Chart → compares accuracy of Random Forest vs XGBoost.
+2.  Scatter Plot → actual vs predicted house prices (XGBoost).
+
+📌 Step 10: Final Predictions
+
+-   XGBoost generates predictions for test.csv.
+-   Submission file created → submission.csv
+-   Format: Id, SalePrice
